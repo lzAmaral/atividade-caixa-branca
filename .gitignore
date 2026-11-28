@@ -1,0 +1,5 @@
+CONTEXTO_ATIVIDADE.md
+*.class
+.DS_Store
+ferramentas/
+__pycache__/

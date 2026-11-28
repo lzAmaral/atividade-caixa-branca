@@ -1,0 +1,349 @@
+Alvo: original/   Execução: 26/11/2026 20:52
+java version "17.0.16" 2025-07-15 LTS
+JUnit: junit-platform-console-standalone 1.10.2
+
+╷
+├─ JUnit Jupiter ✔
+│  └─ EstoqueArquivo ORIGINAL ✔
+│     ├─ CT01 [C3] código na 1ª linha -> 10 ✔
+│     │     2026-11-26T20:52:03.088993 observado = `retorno 10`
+│     ├─ CT02 [C4+C3] código na 3ª linha (3 iterações) -> 7 ✔
+│     │     2026-11-26T20:52:03.092802 observado = `retorno 7`
+│     ├─ CT03 [C2] arquivo vazio (0 iterações) -> produto inexistente sinalizado ✘ produto inexistente deveria ser sinalizado, não virar 0 ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+│     │     2026-11-26T20:52:03.093464 observado = `retorno 0`
+│     ├─ CT04 [C4] código ausente -> produto inexistente sinalizado ✘ produto inexistente deveria ser sinalizado, não virar 0 ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+│     │     2026-11-26T20:52:03.095655 observado = `retorno 0`
+│     ├─ CT05 [C1] estoque.csv ausente -> erro de leitura sinalizado ✘ arquivo ausente deveria ser sinalizado, não virar 0 ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+│     │     2026-11-26T20:52:03.096564 observado = `retorno 0`
+│     ├─ CT06 [C5] readLine lança IOException -> erro de leitura sinalizado ↷ Não executável no original: o FileReader é criado dentro do método (L13), sem ponto para injetar um leitor que falhe no readLine. Ver README 6.3.
+│     ├─ CT07 [C3] saldo zero -> 0 ✔
+│     │     2026-11-26T20:52:03.098147 observado = `retorno 0`
+│     ├─ CT08 [C3] espaço após ';' -> 10 ✘ expected: <10> but was: <java.lang.NumberFormatException: For input string: " 10">
+│     │     2026-11-26T20:52:03.100356 observado = `exceção NumberFormatException: For input string: " 10"`
+│     ├─ CT09 [C3] quantidade não numérica -> erro de formato com o nº da linha ✘ a mensagem deveria indicar a linha 1, mas foi: For input string: "abc" ==> expected: <true> but was: <false>
+│     │     2026-11-26T20:52:03.101225 observado = `exceção NumberFormatException: For input string: "abc"`
+│     ├─ CT10 [C3] quantidade ausente -> erro de formato com o nº da linha ✘ a mensagem deveria indicar a linha 1, mas foi: Index 1 out of bounds for length 1 ==> expected: <true> but was: <false>
+│     │     2026-11-26T20:52:03.103687 observado = `exceção ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1`
+│     ├─ CT11 [C3] arquivo com BOM UTF-8 -> 10 ✘ expected: <10> but was: <0>
+│     │     2026-11-26T20:52:03.104598 observado = `retorno 0`
+│     ├─ CT12 [validação] código null -> IllegalArgumentException ✘ Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Integer>
+│     │     2026-11-26T20:52:03.105338 observado = `retorno 0`
+│     ├─ CT13 [R2] saída válida -> true, linha gravada, getter = P01 ✘ Multiple Failures (1 failure)
+│     │        	org.opentest4j.AssertionFailedError: a saída deveria estar gravada em disco ==> expected: <P01;3
+│     │        > but was: <>
+│     │     2026-11-26T20:52:03.106990 observado = `retorno true`
+│     │     2026-11-26T20:52:03.107414 movimentacoes.txt = `"" (0 caracteres)`
+│     ├─ CT14 [R1] saldo insuficiente -> false e nada gravado ✔
+│     │     2026-11-26T20:52:03.108826 observado = `retorno false`
+│     ├─ CT15 [R2] limite: quantidade = saldo -> true ✔
+│     │     2026-11-26T20:52:03.109450 observado = `retorno true`
+│     ├─ CT16 [R1] limite: quantidade = saldo + 1 -> false ✔
+│     │     2026-11-26T20:52:03.110061 observado = `retorno false`
+│     ├─ CT17 [R3] movimentacoes.txt não pode ser aberto -> erro de gravação sinalizado ✘ falha de gravação deveria ser sinalizada, não virar false ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Boolean>
+│     │     2026-11-26T20:52:03.110821 observado = `retorno false`
+│     ├─ CT18 [R4] write lança IOException -> erro de gravação sinalizado ↷ Não executável no original: o FileWriter é criado dentro do método (L32), sem ponto para injetar um escritor que falhe no write. Ver README 6.3.
+│     ├─ CT19 [validação] quantidade 0 -> IllegalArgumentException ✘ Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+│     │     2026-11-26T20:52:03.111821 observado = `retorno true`
+│     ├─ CT20 [validação] produto inexistente e quantidade negativa -> IllegalArgumentExc... ✘ Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+│     │     2026-11-26T20:52:03.112502 observado = `retorno true`
+│     ├─ CT21 [validação] código null -> IllegalArgumentException; getter continua "" ✘ Multiple Failures (2 failures)
+│     │        	org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+│     │        	org.opentest4j.AssertionFailedError: expected: <> but was: <null>
+│     │     2026-11-26T20:52:03.113178 observado = `retorno true`
+│     │     2026-11-26T20:52:03.113193 getUltimaMovimentacao = `null`
+│     ├─ CT22 [R1+C1] estoque.csv ausente -> erro de leitura propagado ✘ arquivo ausente não deveria parecer 'estoque insuficiente' ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Boolean>
+│     │     2026-11-26T20:52:03.113983 observado = `retorno false`
+│     ├─ CT23 [R2 depois R1] tira 3 de 10, depois tenta 10 -> true, false, saldo 7 ✘ Multiple Failures (2 failures)
+│     │        	org.opentest4j.AssertionFailedError: o saldo deveria ter baixado para 7 ==> expected: <false> but was: <true>
+│     │        	org.opentest4j.AssertionFailedError: expected: <7> but was: <10>
+│     │     2026-11-26T20:52:03.114540 observado = `retorno true`
+│     │     2026-11-26T20:52:03.115179 observado = `retorno true`
+│     │     2026-11-26T20:52:03.115265 observado = `retorno 10`
+│     ├─ CT24 [validação] código com quebra de linha -> IllegalArgumentException ✘ Multiple Failures (1 failure)
+│     │        	org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+│     │     2026-11-26T20:52:03.116169 observado = `retorno true`
+│     ├─ CT25 [C4+C3] linha em branco antes do produto -> 10 ✔
+│     │     2026-11-26T20:52:03.117559 observado = `retorno 10`
+│     ├─ CT26 [C3] código repetido no arquivo -> erro de formato com o nº da linha ✘ linha malformada deveria gerar erro ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+│     │     2026-11-26T20:52:03.118034 observado = `retorno 10`
+│     └─ CT27 [C3] quantidade negativa no arquivo -> erro de formato com o nº da linha ✘ linha malformada deveria gerar erro ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+│           2026-11-26T20:52:03.118553 observado = `retorno -3`
+├─ JUnit Vintage ✔
+└─ JUnit Platform Suite ✔
+
+Failures (18):
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT03 [C2] arquivo vazio (0 iterações) -> produto inexistente sinalizado
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct03', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: produto inexistente deveria ser sinalizado, não virar 0 ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:35)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3599)
+       EstoqueArquivoOriginalTest.ct03(EstoqueArquivoOriginalTest.java:80)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT04 [C4] código ausente -> produto inexistente sinalizado
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct04', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: produto inexistente deveria ser sinalizado, não virar 0 ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:35)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3599)
+       EstoqueArquivoOriginalTest.ct04(EstoqueArquivoOriginalTest.java:88)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT05 [C1] estoque.csv ausente -> erro de leitura sinalizado
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct05', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: arquivo ausente deveria ser sinalizado, não virar 0 ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:35)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3599)
+       EstoqueArquivoOriginalTest.ct05(EstoqueArquivoOriginalTest.java:95)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT08 [C3] espaço após ';' -> 10
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct08', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <10> but was: <java.lang.NumberFormatException: For input string: " 10">
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+       EstoqueArquivoOriginalTest.ct08(EstoqueArquivoOriginalTest.java:118)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT09 [C3] quantidade não numérica -> erro de formato com o nº da linha
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct09', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: a mensagem deveria indicar a linha 1, mas foi: For input string: "abc" ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+       EstoqueArquivoOriginalTest.assertErroComLinha(EstoqueArquivoOriginalTest.java:321)
+       EstoqueArquivoOriginalTest.ct09(EstoqueArquivoOriginalTest.java:126)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT10 [C3] quantidade ausente -> erro de formato com o nº da linha
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct10', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: a mensagem deveria indicar a linha 1, mas foi: Index 1 out of bounds for length 1 ==> expected: <true> but was: <false>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+       org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+       org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+       EstoqueArquivoOriginalTest.assertErroComLinha(EstoqueArquivoOriginalTest.java:321)
+       EstoqueArquivoOriginalTest.ct10(EstoqueArquivoOriginalTest.java:134)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT11 [C3] arquivo com BOM UTF-8 -> 10
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct11', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: expected: <10> but was: <0>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+       org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+       org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+       EstoqueArquivoOriginalTest.ct11(EstoqueArquivoOriginalTest.java:142)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT12 [validação] código null -> IllegalArgumentException
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct12', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Integer>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+       EstoqueArquivoOriginalTest.ct12(EstoqueArquivoOriginalTest.java:150)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT13 [R2] saída válida -> true, linha gravada, getter = P01
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct13', methodParameterTypes = '']
+    => org.opentest4j.MultipleFailuresError: Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: a saída deveria estar gravada em disco ==> expected: <P01;3
+> but was: <>
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+       org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)
+       EstoqueArquivoOriginalTest.ct13(EstoqueArquivoOriginalTest.java:163)
+       [...]
+       Suppressed: org.opentest4j.AssertionFailedError: a saída deveria estar gravada em disco ==> expected: <P01;3
+> but was: <>
+         org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+         org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+         org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+         org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+         org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+         [...]
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT17 [R3] movimentacoes.txt não pode ser aberto -> erro de gravação sinalizado
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct17', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: falha de gravação deveria ser sinalizada, não virar false ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Boolean>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:35)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3599)
+       EstoqueArquivoOriginalTest.ct17(EstoqueArquivoOriginalTest.java:201)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT19 [validação] quantidade 0 -> IllegalArgumentException
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct19', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+       EstoqueArquivoOriginalTest.ct19(EstoqueArquivoOriginalTest.java:216)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT20 [validação] produto inexistente e quantidade negativa -> IllegalArgumentException
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct20', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+       EstoqueArquivoOriginalTest.ct20(EstoqueArquivoOriginalTest.java:224)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT21 [validação] código null -> IllegalArgumentException; getter continua ""
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct21', methodParameterTypes = '']
+    => org.opentest4j.MultipleFailuresError: Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+	org.opentest4j.AssertionFailedError: expected: <> but was: <null>
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+       org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)
+       EstoqueArquivoOriginalTest.ct21(EstoqueArquivoOriginalTest.java:234)
+       [...]
+       Suppressed: org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+         org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+         org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+         org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+         org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+         org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+         [...]
+       Suppressed: org.opentest4j.AssertionFailedError: expected: <> but was: <null>
+         org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+         org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+         org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+         org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+         org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+         [...]
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT22 [R1+C1] estoque.csv ausente -> erro de leitura propagado
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct22', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: arquivo ausente não deveria parecer 'estoque insuficiente' ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Boolean>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:35)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3599)
+       EstoqueArquivoOriginalTest.ct22(EstoqueArquivoOriginalTest.java:243)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT23 [R2 depois R1] tira 3 de 10, depois tenta 10 -> true, false, saldo 7
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct23', methodParameterTypes = '']
+    => org.opentest4j.MultipleFailuresError: Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: o saldo deveria ter baixado para 7 ==> expected: <false> but was: <true>
+	org.opentest4j.AssertionFailedError: expected: <7> but was: <10>
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+       org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)
+       EstoqueArquivoOriginalTest.ct23(EstoqueArquivoOriginalTest.java:254)
+       [...]
+       Suppressed: org.opentest4j.AssertionFailedError: o saldo deveria ter baixado para 7 ==> expected: <false> but was: <true>
+         org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+         org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+         org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+         org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+         org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+         [...]
+       Suppressed: org.opentest4j.AssertionFailedError: expected: <7> but was: <10>
+         org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+         org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+         org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+         org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+         org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+         [...]
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT24 [validação] código com quebra de linha -> IllegalArgumentException
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct24', methodParameterTypes = '']
+    => org.opentest4j.MultipleFailuresError: Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+       org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+       org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)
+       EstoqueArquivoOriginalTest.ct24(EstoqueArquivoOriginalTest.java:265)
+       [...]
+       Suppressed: org.opentest4j.AssertionFailedError: Unexpected type, expected: <java.lang.IllegalArgumentException> but was: <java.lang.Boolean>
+         org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+         org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+         org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+         org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+         org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+         [...]
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT26 [C3] código repetido no arquivo -> erro de formato com o nº da linha
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct26', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: linha malformada deveria gerar erro ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:35)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3599)
+       EstoqueArquivoOriginalTest.assertErroComLinha(EstoqueArquivoOriginalTest.java:319)
+       EstoqueArquivoOriginalTest.ct26(EstoqueArquivoOriginalTest.java:285)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:EstoqueArquivo ORIGINAL:CT27 [C3] quantidade negativa no arquivo -> erro de formato com o nº da linha
+    MethodSource [className = 'EstoqueArquivoOriginalTest', methodName = 'ct27', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: linha malformada deveria gerar erro ==> Unexpected type, expected: <java.lang.Exception> but was: <java.lang.Integer>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+       org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:35)
+       org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3599)
+       EstoqueArquivoOriginalTest.assertErroComLinha(EstoqueArquivoOriginalTest.java:319)
+       EstoqueArquivoOriginalTest.ct27(EstoqueArquivoOriginalTest.java:293)
+       java.base/java.lang.reflect.Method.invoke(Method.java:568)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+Test run finished after 59 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        27 tests found           ]
+[         2 tests skipped         ]
+[        25 tests started         ]
+[         0 tests aborted         ]
+[         7 tests successful      ]
+[        18 tests failed          ]
+

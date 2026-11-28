@@ -1,0 +1,21 @@
+== original/EstoqueArquivo.java
+consultarQuantidade          D=3  V(G)=4  if=1  while=1  catch=1
+registrarSaida               D=2  V(G)=3  if=1  catch=1
+getUltimaMovimentacao        D=0  V(G)=1  
+== revisado/EstoqueArquivo.java
+EstoqueArquivo               D=0  V(G)=1  
+EstoqueArquivo               D=0  V(G)=1  
+consultarQuantidade          D=0  V(G)=1  
+registrarSaida               D=2  V(G)=3  if=2
+getUltimaMovimentacao        D=0  V(G)=1  
+abrirLeitorEstoque           D=0  V(G)=1  
+abrirEscritorMovimentacoes   D=0  V(G)=1  
+validarCodigo                D=5  V(G)=6  if=2  ||=3
+buscar                       D=2  V(G)=3  if=1  for=1
+lerEstoque                   D=8  V(G)=9  if=3  while=1  for=1  catch=1  &&=2
+interpretarLinha             D=4  V(G)=5  if=3  catch=1
+erroDeFormato                D=0  V(G)=1  
+gravarSaida                  D=2  V(G)=3  for=1  catch=1
+descrever                    D=0  V(G)=1  
+apagarTemporario             D=2  V(G)=3  if=1  catch=1
+ItemEstoque                  D=0  V(G)=1  

@@ -1,0 +1,26 @@
+# Sondagem do código original (Etapa 1)
+# Data: 25/11/2026 10:04
+# Java: java version "17.0.16" 2025-07-15 LTS
+# Diretório de execução: temporário e vazio (o original usa caminhos relativos fixos)
+
+S1   estoque.csv ausente | consultarQuantidade("P01")               -> 0
+S2   estoque.csv ausente | registrarSaida("P01", 0)                 -> true
+S3   CSV com BOM UTF-8 "P01;10" | consultarQuantidade("P01")        -> 0
+S4   CSV com cabeçalho | consultarQuantidade("codigo")              -> LANÇA java.lang.NumberFormatException: For input string: "quantidade"
+S5   CSV "P01;10" e "P01;99" | consultarQuantidade("P01")           -> 10
+S6   CSV "P01; 10" (espaço) | consultarQuantidade("P01")            -> LANÇA java.lang.NumberFormatException: For input string: " 10"
+S7   CSV "P01;abc" | consultarQuantidade("P01")                     -> LANÇA java.lang.NumberFormatException: For input string: "abc"
+S8   CSV "P01;" (sem quantidade) | consultarQuantidade("P01")       -> LANÇA java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1
+S9   CSV "P01;10" | consultarQuantidade("P01 ") (espaço final)      -> 0
+S10  CSV "P01;10" | consultarQuantidade("p01") (minúsculo)          -> 0
+S11  CSV "P01;10" | registrarSaida(null, 0) e getUltimaMovimentacao() -> true | ultimaMovimentacao=null
+S12  CSV "P01;10" | registrarSaida("P01", 0)                        -> true
+S13  CSV "P01;10" | registrarSaida("XYZ", -5) (inexistente, negativo) -> true
+S14  CSV "P01;10" | registrarSaida("P01", 10) (limite)              -> true
+S15  CSV "P01;10" | registrarSaida("P01", 11) (limite + 1)          -> false
+S16  CSV "P01;10" | registrarSaida("P01",3) e depois ("P01",10)     -> true e depois true | consultarQuantidade=10
+S17  CSV "P01;10" | registrarSaida("X\nP01", 0) (quebra de linha)   -> true
+S18  bytes em movimentacoes.txt após S2, S11..S17 (8 retornos true) -> 0
+S19  CSV com linha em branco | consultarQuantidade("")              -> LANÇA java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1
+S20  movimentacoes.txt é um diretório | registrarSaida("P01", 1)    -> false
+S21  objeto novo | getUltimaMovimentacao()                          -> ''

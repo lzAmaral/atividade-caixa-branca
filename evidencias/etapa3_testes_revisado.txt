@@ -1,0 +1,83 @@
+Alvo: revisado/   Execução: 26/11/2026 20:52
+java version "17.0.16" 2025-07-15 LTS
+JUnit: junit-platform-console-standalone 1.10.2
+
+╷
+├─ JUnit Jupiter ✔
+│  └─ EstoqueArquivo REVISADO ✔
+│     ├─ CT01 [C3] código na 1ª linha -> 10 ✔
+│     │     2026-11-26T20:52:03.738057 observado = `retorno 10`
+│     ├─ CT02 [C4+C3] código na 3ª linha (3 iterações) -> 7 ✔
+│     │     2026-11-26T20:52:03.743498 observado = `retorno 7`
+│     ├─ CT03 [C2] arquivo vazio (0 iterações) -> produto inexistente sinalizado ✔
+│     │     2026-11-26T20:52:03.746347 observado = `exceção ProdutoNaoEncontradoException: Produto não encontrado no estoque: P01`
+│     ├─ CT04 [C4] código ausente -> produto inexistente sinalizado ✔
+│     │     2026-11-26T20:52:03.747755 observado = `exceção ProdutoNaoEncontradoException: Produto não encontrado no estoque: P01`
+│     ├─ CT05 [C1] estoque.csv ausente -> erro de leitura sinalizado ✔
+│     │     2026-11-26T20:52:03.749031 observado = `exceção EstoqueException: Falha ao ler estoque.csv: NoSuchFileException (<tmp>/estoque.csv)`
+│     ├─ CT06 [C5] readLine lança IOException (stub) -> erro de leitura sinalizado ✔
+│     │     2026-11-26T20:52:03.750458 observado = `exceção EstoqueException: Falha ao ler estoque.csv: IOException (falha simulada de leitura (stub))`
+│     ├─ CT07 [C3] saldo zero -> 0 ✔
+│     │     2026-11-26T20:52:03.751366 observado = `retorno 0`
+│     ├─ CT08 [C3] espaço após ';' -> 10 ✔
+│     │     2026-11-26T20:52:03.752395 observado = `retorno 10`
+│     ├─ CT09 [C3] quantidade não numérica -> erro de formato com o nº da linha ✔
+│     │     2026-11-26T20:52:03.755184 observado = `exceção EstoqueException: estoque.csv, linha 1: quantidade não é um número inteiro (conteúdo: "P01;abc")`
+│     ├─ CT10 [C3] quantidade ausente -> erro de formato com o nº da linha ✔
+│     │     2026-11-26T20:52:03.757307 observado = `exceção EstoqueException: estoque.csv, linha 1: quantidade não é um número inteiro (conteúdo: "P01;")`
+│     ├─ CT11 [C3] arquivo com BOM UTF-8 -> 10 ✔
+│     │     2026-11-26T20:52:03.758295 observado = `retorno 10`
+│     ├─ CT12 [validação] código null -> IllegalArgumentException ✔
+│     │     2026-11-26T20:52:03.759002 observado = `exceção IllegalArgumentException: codigo não pode ser nulo nem vazio`
+│     ├─ CT13 [R2] saída válida -> true, linha gravada, getter = P01 ✔
+│     │     2026-11-26T20:52:03.761203 observado = `retorno true`
+│     │     2026-11-26T20:52:03.761319 movimentacoes.txt = `"P01;3
+" (6 caracteres)`
+│     ├─ CT14 [R1] saldo insuficiente -> false e nada gravado ✔
+│     │     2026-11-26T20:52:03.762442 observado = `retorno false`
+│     ├─ CT15 [R2] limite: quantidade = saldo -> true ✔
+│     │     2026-11-26T20:52:03.763636 observado = `retorno true`
+│     ├─ CT16 [R1] limite: quantidade = saldo + 1 -> false ✔
+│     │     2026-11-26T20:52:03.764625 observado = `retorno false`
+│     ├─ CT17 [R3] movimentacoes.txt não pode ser aberto -> erro de gravação sinalizado ✔
+│     │     2026-11-26T20:52:03.765805 observado = `exceção EstoqueException: Falha ao gravar a saída de P01: FileSystemException (<tmp>/movimentacoes.txt: Is a directory)`
+│     ├─ CT18 [R4] write lança IOException (stub) -> erro de gravação sinalizado ✔
+│     │     2026-11-26T20:52:03.767449 observado = `exceção EstoqueException: Falha ao gravar a saída de P01: IOException (falha simulada de gravação (stub))`
+│     ├─ CT19 [validação] quantidade 0 -> IllegalArgumentException ✔
+│     │     2026-11-26T20:52:03.768546 observado = `exceção IllegalArgumentException: quantidade deve ser maior que zero: 0`
+│     ├─ CT20 [validação] produto inexistente e quantidade negativa -> IllegalArgumentExc... ✔
+│     │     2026-11-26T20:52:03.769531 observado = `exceção IllegalArgumentException: quantidade deve ser maior que zero: -5`
+│     ├─ CT21 [validação] código null -> IllegalArgumentException; getter continua "" ✔
+│     │     2026-11-26T20:52:03.770954 observado = `exceção IllegalArgumentException: codigo não pode ser nulo nem vazio`
+│     │     2026-11-26T20:52:03.772103 getUltimaMovimentacao = `""`
+│     ├─ CT22 [R1+C1] estoque.csv ausente -> erro de leitura propagado ✔
+│     │     2026-11-26T20:52:03.773715 observado = `exceção EstoqueException: Falha ao ler estoque.csv: NoSuchFileException (<tmp>/estoque.csv)`
+│     ├─ CT23 [R2 depois R1] tira 3 de 10, depois tenta 10 -> true, false, saldo 7 ✔
+│     │     2026-11-26T20:52:03.775060 observado = `retorno true`
+│     │     2026-11-26T20:52:03.775205 observado = `retorno false`
+│     │     2026-11-26T20:52:03.775304 observado = `retorno 7`
+│     ├─ CT24 [validação] código com quebra de linha -> IllegalArgumentException ✔
+│     │     2026-11-26T20:52:03.776358 observado = `exceção IllegalArgumentException: codigo não pode conter ';' nem quebra de linha`
+│     ├─ CT25 [C4+C3] linha em branco antes do produto -> 10 ✔
+│     │     2026-11-26T20:52:03.777242 observado = `retorno 10`
+│     ├─ CT26 [C3] código repetido no arquivo -> erro de formato com o nº da linha ✔
+│     │     2026-11-26T20:52:03.778289 observado = `exceção EstoqueException: estoque.csv, linha 2: código repetido (conteúdo: "P01;4")`
+│     └─ CT27 [C3] quantidade negativa no arquivo -> erro de formato com o nº da linha ✔
+│           2026-11-26T20:52:03.779186 observado = `exceção EstoqueException: estoque.csv, linha 1: quantidade negativa (conteúdo: "P01;-3")`
+├─ JUnit Vintage ✔
+└─ JUnit Platform Suite ✔
+
+Test run finished after 75 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        27 tests found           ]
+[         0 tests skipped         ]
+[        27 tests started         ]
+[         0 tests aborted         ]
+[        27 tests successful      ]
+[         0 tests failed          ]
+

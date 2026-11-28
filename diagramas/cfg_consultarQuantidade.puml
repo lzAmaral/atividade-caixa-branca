@@ -1,0 +1,49 @@
+@startuml cfg_consultarQuantidade
+' Grafo de fluxo de controle de EstoqueArquivo.consultarQuantidade(String) — código ORIGINAL.
+' N = 7, E = 10, P = 1  ->  V(G) = 10 - 7 + 2 = 5
+' Arestas contínuas: fluxo normal. Arestas tracejadas vermelhas: desvio de IOException para o catch.
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam ArrowColor #222222
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #222222
+  BorderThickness 1.5
+}
+title consultarQuantidade(String codigo) — grafo de fluxo de controle (original)
+
+usecase "1" as N1
+usecase "2" as N2
+usecase "3" as N3
+usecase "4" as N4
+usecase "5" as N5
+usecase "6" as N6 #FFE9E9
+usecase "7" as N7
+
+N1 --> N2
+N2 --> N3
+N2 ..> N6 #C00000 : IOException\n(FileNotFoundException, L13)
+N3 --> N4 : V: linha != null
+N3 --> N7 : F: fim do arquivo\n(término do laço)
+N3 ..> N6 #C00000 : IOException\n(readLine, L15)
+N4 --> N5 : V: colunas[0]\nequals codigo
+N4 --> N3 : F: próxima linha
+N5 --> N7 : break (L19)
+N6 --> N7
+
+legend right
+  |= Nó |= Linhas |= Comando |
+  | 1 | L11 | int quantidade = 0 (entrada) |
+  | 2 | L12-L14 | try; new BufferedReader(new FileReader("estoque.csv")) |
+  | 3 | L15 | while ((linha = leitor.readLine()) != null) — decisão |
+  | 4 | L16-L17 | split(";"); if (colunas[0].equals(codigo)) — decisão |
+  | 5 | L18-L19 | quantidade = Integer.parseInt(colunas[1]); break |
+  | 6 | L22-L23 | catch (IOException e) vazio |
+  | 7 | L25 | return quantidade (saída) |
+  ----
+  N = 7   E = 10   P = 1   V(G) = 10 − 7 + 2 = 5
+  Regiões = 5   D + 1 = 4 + 1 = 5
+endlegend
+@enduml

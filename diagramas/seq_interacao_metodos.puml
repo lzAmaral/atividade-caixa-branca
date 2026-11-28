@@ -1,0 +1,48 @@
+@startuml seq_interacao_metodos
+' Interação entre os dois métodos (código ORIGINAL) e os arquivos externos.
+' Mostra onde a falha de um método chega ao outro como valor "normal".
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+title Interação registrarSaida → consultarQuantidade (original)
+
+actor "Chamador" as C
+participant "registrarSaida\n(L28-L41)" as R
+participant "consultarQuantidade\n(L10-L26)" as Q
+database "estoque.csv" as E
+database "movimentacoes.txt" as M
+
+C -> R : registrarSaida(codigo, quantidade)
+R -> Q : consultarQuantidade(codigo)  [nó 1]
+Q -> E : new FileReader + readLine() em laço
+alt arquivo ausente / IOException (catch vazio L22)
+  Q --> R : 0
+else código encontrado
+  Q --> R : Integer.parseInt(colunas[1])
+else código não encontrado
+  Q --> R : 0
+end
+note right of Q
+  NumberFormatException e
+  ArrayIndexOutOfBoundsException (L18)
+  não são capturadas: atravessam
+  consultarQuantidade E registrarSaida
+end note
+
+alt quantidade <= disponivel  [nó 2 = V]
+  R -> M : new FileWriter(..., true); write(...)
+  note right of M
+    sem flush()/close():
+    o texto fica no buffer
+    e o arquivo continua vazio
+  end note
+  R -> R : ultimaMovimentacao = codigo
+  R --> C : true
+else quantidade > disponivel  [nó 2 = F]
+  R --> C : false
+end
+note over C, R
+  estoque.csv nunca é atualizado: a próxima consulta
+  devolve o mesmo saldo (sondagem S16)
+end note
+@enduml
