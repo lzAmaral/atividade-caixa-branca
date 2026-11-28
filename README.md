@@ -2,6 +2,8 @@
 
 > Atividade individual da disciplina UX/UI e Testes de Software: análise estática, grafo de fluxo de controle, complexidade ciclomática, caminhos básicos, testes e refatoração de um código Java legado.
 
+**Indicação de entrega:** a [seção 2](#2-como-executar-o-projeto-indicação-de-entrega) explica como eu rodei o projeto, o passo a passo para executar a versão corrigida e os testes, e se copiei algo. O detalhe de autoria e uso de IA está na [seção 11](#11-como-o-trabalho-foi-feito-reprodução-e-autoria).
+
 ## 1. Identificação
 
 **Aluno:** Luiz Amaral
@@ -27,6 +29,7 @@ atividade-caixa-branca/
 │   ├── sondagem/             # execução do original usada como evidência na Etapa 1
 │   ├── original/             # matriz CT01-CT27 em JUnit 5, executada contra o original
 │   ├── revisado/             # a mesma matriz, executada contra o revisado
+│   ├── demo/                 # executa a versão corrigida num exemplo, sem JUnit
 │   └── rodar_testes.sh       # compila e executa as duas suítes, grava as evidências
 ├── diagramas/                # fontes PlantUML (.puml) e imagens (.png) dos grafos
 │   └── verificacao/          # scripts: conferência dos grafos e contagem de decisões (V(G) antes × depois)
@@ -37,19 +40,31 @@ atividade-caixa-branca/
 
 ---
 
-## 2. Instruções de execução
+## 2. Como executar o projeto (indicação de entrega)
 
-**Pré-requisito:** JDK 17 ou superior (`java -version`). Os comandos abaixo são executados a partir da raiz do repositório.
+Esta seção responde ao item 5(c) do enunciado: como eu rodei o projeto, o passo a passo para executar a versão corrigida e os testes, e se copiei algo.
 
-| O que | Comando | Saída gerada |
-|---|---|---|
-| Sondagem do código original (Etapa 1) | `bash testes/sondagem/rodar_sondagem.sh` | `evidencias/etapa1_sondagem_original.txt` |
-| Conferência dos grafos (Etapa 2) | `python3 diagramas/verificacao/verificar_grafos.py` | `evidencias/etapa2_verificacao_grafos.txt` |
-| Gerar as imagens dos grafos | `java -jar ferramentas/plantuml.jar -tpng diagramas/*.puml` | `diagramas/*.png` |
-| Testes JUnit 5 contra o original e o revisado (Etapa 3) | `bash testes/rodar_testes.sh` | `evidencias/etapa3_testes_original.txt` e `evidencias/etapa3_testes_revisado.txt` |
-| Contagem de decisões, V(G) antes × depois (Etapa 3) | `python3 diagramas/verificacao/contar_decisoes.py original/EstoqueArquivo.java revisado/EstoqueArquivo.java` | `evidencias/etapa3_vg_antes_depois.txt` |
+### 2.1 Como eu rodei
 
-**Ferramentas externas.** Os dois `.jar` não são versionados (pasta `ferramentas/`, no `.gitignore`). Os dois vêm do Maven Central, e o SHA-1 de cada um foi conferido com o `.sha1` publicado ao lado:
+- **Máquina:** macOS, pelo terminal (zsh). Não usei IDE, Maven nem Gradle.
+- **Java:** JDK 17.0.16 (`java -version`). Compilo com `javac` e executo com `java`.
+- **Python 3:** só para os dois scripts de conferência dos grafos e do V(G); usam apenas a biblioteca padrão.
+- **Ferramentas baixadas:** JUnit 5 (console standalone 1.10.2) para os testes e PlantUML 1.2024.7 para as imagens dos grafos. Os dois `.jar` vêm do Maven Central e ficam em `ferramentas/`, que não vai para o Git.
+- Cada etapa tem um script `.sh` no repositório que compila e executa tudo numa **pasta temporária**, apagada no fim, e grava a saída em `evidencias/`. Assim o resultado não depende de arquivos que estejam na minha máquina.
+
+### 2.2 Passo a passo
+
+Todos os comandos são executados a partir da raiz do repositório.
+
+**1. Baixar o repositório e conferir o Java (17 ou superior):**
+
+```bash
+git clone https://github.com/lzAmaral/atividade-caixa-branca.git
+cd atividade-caixa-branca
+java -version
+```
+
+**2. Baixar as duas ferramentas e conferir o SHA-1** (os valores esperados são os publicados no Maven Central):
 
 ```bash
 mkdir -p ferramentas
@@ -62,16 +77,64 @@ shasum -a 1 ferramentas/*.jar
 # cb57b315d96413d55622edaa8c4b234e2ebf4b1f  plantuml.jar
 ```
 
-Os diagramas usam o layout interno `smetana` do PlantUML, então não é preciso instalar o Graphviz.
+**3. Executar a versão corrigida** (não precisa do JUnit):
 
-**O que esperar de `bash testes/rodar_testes.sh`:**
+```bash
+bash testes/demo/rodar_demo.sh
+```
+
+O script cria um `estoque.csv` de exemplo (`P01;10` e `P02;5`) numa pasta temporária e chama os métodos do `revisado/`. Saída esperada (também em [`evidencias/etapa3_demo_revisado.txt`](evidencias/etapa3_demo_revisado.txt)):
+
+```text
+consultarQuantidade("P01")                              -> 10
+registrarSaida("P01", 3)        fluxo básico            -> true
+getUltimaMovimentacao()                                 -> P01
+
+--- Arquivos depois da saída
+estoque.csv:       P01;7\nP02;5\n
+movimentacoes.txt: P01;3\n
+
+registrarSaida("P01", 10)       saldo insuficiente      -> false
+consultarQuantidade("XYZ")      produto inexistente     -> ProdutoNaoEncontradoException: Produto não encontrado no estoque: XYZ
+registrarSaida("P01", -5)       quantidade inválida     -> IllegalArgumentException: quantidade deve ser maior que zero: -5
+consultarQuantidade("P01")                              -> 7
+```
+
+**4. Executar os testes** (a mesma matriz CT01-CT27 contra o original e contra o revisado):
+
+```bash
+bash testes/rodar_testes.sh
+```
+
+Saída esperada:
 
 ```text
 == original: JUnit terminou com código 1   -> 27 encontrados, 7 passaram, 18 falharam, 2 ignorados
 == revisado: JUnit terminou com código 0   -> 27 encontrados, 27 passaram
 ```
 
-As falhas no original são **esperadas**: cada uma demonstra um defeito (seção 7.2). O script compila e executa tudo numa pasta temporária, apagada no fim; nada é gravado dentro do repositório além das duas evidências.
+As falhas no original são **esperadas**: cada uma demonstra um defeito (seção 7.2). O resultado de cada caso, com o valor observado, fica em [`evidencias/etapa3_testes_original.txt`](evidencias/etapa3_testes_original.txt) e [`evidencias/etapa3_testes_revisado.txt`](evidencias/etapa3_testes_revisado.txt).
+
+**5. (Opcional) Refazer as outras evidências:**
+
+| O que | Comando | Saída gerada |
+|---|---|---|
+| Executar o original nas 21 situações da análise estática (Etapa 1) | `bash testes/sondagem/rodar_sondagem.sh` | `evidencias/etapa1_sondagem_original.txt` |
+| Conferir N, E, V(G), decisões e independência dos caminhos (Etapa 2) | `python3 diagramas/verificacao/verificar_grafos.py` | `evidencias/etapa2_verificacao_grafos.txt` |
+| Gerar as imagens dos grafos (Etapa 2) | `java -jar ferramentas/plantuml.jar -tpng diagramas/*.puml` | `diagramas/*.png` |
+| Medir o V(G) antes × depois (Etapa 3) | `python3 diagramas/verificacao/contar_decisoes.py original/EstoqueArquivo.java revisado/EstoqueArquivo.java` | `evidencias/etapa3_vg_antes_depois.txt` |
+
+Fora as datas e os tempos de execução, as saídas devem ser iguais às versionadas. Antes da entrega, executei esses passos num clone limpo do repositório e conferi isso.
+
+### 2.3 Copiei algo?
+
+| O quê | Copiado? |
+|---|---|
+| `original/EstoqueArquivo.java` | **Sim**, do professor: é o código-base do Cenário 2, transcrito da imagem do enunciado **sem nenhuma alteração**. |
+| `PLANO_DE_TESTE.xlsx` | **Modelo do professor.** Preenchi só a aba `CAIXA BRANCA (ESTÁTICO)`; as outras abas estão como vieram. |
+| Estrutura do README | Segui o README de exemplo do professor como modelo de seções; o conteúdo é deste trabalho. |
+| `revisado/`, `testes/`, scripts e diagramas | **Não copiei de nenhuma fonte.** Foram escritos neste trabalho, com ajuda de IA (Claude Code), e conferidos por execução. O que a IA fez, o que eu decidi e como validei está na seção 11.3. |
+| JUnit 5 e PlantUML | São ferramentas baixadas do Maven Central e usadas sem alteração; não estão no repositório. |
 
 ---
 
@@ -546,34 +609,7 @@ A versão revisada passa nos 27 casos, não tem `catch` vazio nem recurso aberto
 
 ### 11.1 Passo a passo para reproduzir do zero
 
-Testado em macOS com JDK 17.0.16 e Python 3. Não precisa de Maven, Gradle nem IDE.
-
-```bash
-# 1. Baixar o repositório
-git clone https://github.com/lzAmaral/atividade-caixa-branca.git
-cd atividade-caixa-branca
-
-# 2. Baixar as duas ferramentas (não versionadas) e conferir o SHA-1 (seção 2)
-mkdir -p ferramentas
-curl -fsSL -o ferramentas/junit-platform-console-standalone.jar \
-  https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar
-curl -fsSL -o ferramentas/plantuml.jar \
-  https://repo1.maven.org/maven2/net/sourceforge/plantuml/plantuml/1.2024.7/plantuml-1.2024.7.jar
-shasum -a 1 ferramentas/*.jar
-
-# 3. Etapa 1: executar o original nas 21 situações da análise estática
-bash testes/sondagem/rodar_sondagem.sh
-
-# 4. Etapa 2: conferir N, E, V(G), regiões/decisões e independência dos caminhos; gerar as imagens
-python3 diagramas/verificacao/verificar_grafos.py
-java -jar ferramentas/plantuml.jar -tpng diagramas/*.puml
-
-# 5. Etapa 3: rodar a matriz CT01-CT27 contra o original e o revisado; medir o V(G)
-bash testes/rodar_testes.sh
-python3 diagramas/verificacao/contar_decisoes.py original/EstoqueArquivo.java revisado/EstoqueArquivo.java
-```
-
-Cada comando regrava o arquivo correspondente em `evidencias/`. Fora as datas e horários, a saída deve ser igual à versionada. Esses passos foram executados num clone limpo do repositório antes da entrega.
+Está na [seção 2.2](#22-passo-a-passo). Antes da entrega, clonei o repositório numa pasta separada, baixei as duas ferramentas e executei todos os comandos da seção 2.2. As evidências geradas saíram iguais às versionadas; só mudaram datas e tempos de execução.
 
 ### 11.2 O que foi copiado ou reaproveitado
 
@@ -610,4 +646,5 @@ Erros que a IA cometeu e que foram pegos na conferência: dois casos de teste co
 | 25/11/2026 | Leitura do material; transcrição do original; sondagem S1-S21; aba `CAIXA BRANCA (ESTÁTICO)` com 19 itens | `evidencias/etapa1_sondagem_original.txt`, `PLANO_DE_TESTE.xlsx` |
 | 25-26/11/2026 | Grafos, V(G), regiões, 9 caminhos básicos e matriz CT01-CT24 | `diagramas/`, `evidencias/etapa2_verificacao_grafos.txt` |
 | 26/11/2026 | Código revisado, testes JUnit 5 (CT01-CT27) contra os dois códigos e V(G) antes × depois | `revisado/`, `testes/`, `evidencias/etapa3_*` |
+| 28/11/2026 | Demonstração executável da versão corrigida; seção 2 reescrita como indicação de entrega | `testes/demo/`, `evidencias/etapa3_demo_revisado.txt` |
 | 28/11/2026 | Conclusão, este passo a passo, reprodução num clone limpo e publicação | este README |

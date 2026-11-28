@@ -1,0 +1,20 @@
+# Demonstração da versão revisada
+# Data: 28/11/2026 01:57
+# Java: java version "17.0.16" 2025-07-15 LTS
+
+--- Arquivos iniciais
+estoque.csv:       P01;10\nP02;5\n
+movimentacoes.txt: (não existe)
+
+consultarQuantidade("P01")                              -> 10
+registrarSaida("P01", 3)        fluxo básico            -> true
+getUltimaMovimentacao()                                 -> P01
+
+--- Arquivos depois da saída
+estoque.csv:       P01;7\nP02;5\n
+movimentacoes.txt: P01;3\n
+
+registrarSaida("P01", 10)       saldo insuficiente      -> false
+consultarQuantidade("XYZ")      produto inexistente     -> ProdutoNaoEncontradoException: Produto não encontrado no estoque: XYZ
+registrarSaida("P01", -5)       quantidade inválida     -> IllegalArgumentException: quantidade deve ser maior que zero: -5
+consultarQuantidade("P01")                              -> 7
