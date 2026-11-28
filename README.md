@@ -8,7 +8,7 @@
 
 **Aluno:** Luiz Gustavo de Campos Amaral
 **RA:** 251676
-**Curso:** [preencher]
+**Curso:** Análise e Desenvolvimento de Sistemas
 **Disciplina:** UX/UI e Testes de Software (AS406TSN1)
 **Professor:** Daniel Ohata
 **Semestre:** 2026.2
