@@ -6,8 +6,8 @@
 
 ## 1. Identificação
 
-**Aluno:** Luiz Amaral
-**RA:** [preencher]
+**Aluno:** Luiz Gustavo de Campos Amaral
+**RA:** 251676
 **Curso:** [preencher]
 **Disciplina:** UX/UI e Testes de Software (AS406TSN1)
 **Professor:** Daniel Ohata
