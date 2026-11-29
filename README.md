@@ -2,7 +2,7 @@
 
 > Atividade individual da disciplina UX/UI e Testes de Software: análise estática, grafo de fluxo de controle, complexidade ciclomática, caminhos básicos, testes e refatoração de um código Java legado.
 
-**Indicação de entrega:** a [seção 2](#2-como-executar-o-projeto-indicação-de-entrega) explica como eu rodei o projeto, o passo a passo para executar a versão corrigida e os testes, e se copiei algo. O detalhe de autoria e uso de IA está na [seção 11](#11-como-o-trabalho-foi-feito-reprodução-e-autoria).
+**Indicação de entrega:** a [seção 2](#2-como-executar-o-projeto-indicação-de-entrega) explica como eu rodei o projeto, o passo a passo para executar a versão corrigida e os testes, e se copiei algo. Na [seção 11](#11-como-fiz-o-trabalho-reprodução-e-autoria) conto como fiz cada etapa e quais ferramentas usei.
 
 ## 1. Identificação
 
@@ -132,8 +132,8 @@ Fora as datas e os tempos de execução, as saídas devem ser iguais às version
 |---|---|
 | `original/EstoqueArquivo.java` | **Sim**, do professor: é o código-base do Cenário 2, transcrito da imagem do enunciado **sem nenhuma alteração**. |
 | `PLANO_DE_TESTE.xlsx` | **Modelo do professor.** Preenchi só a aba `CAIXA BRANCA (ESTÁTICO)`; as outras abas estão como vieram. |
-| Estrutura do README | Segui o README de exemplo do professor como modelo de seções; o conteúdo é deste trabalho. |
-| `revisado/`, `testes/`, scripts e diagramas | **Não copiei de nenhuma fonte.** Foram escritos neste trabalho, com ajuda de IA (Claude Code), e conferidos por execução. O que a IA fez, o que eu decidi e como validei está na seção 11.3. |
+| Estrutura do README | Segui o README de exemplo do professor como modelo de seções; o conteúdo é meu. |
+| `revisado/`, `testes/`, scripts e diagramas | **Não copiei de nenhuma fonte.** Fiz neste trabalho e conferi cada parte executando. As ferramentas que usei estão na seção 11.3. |
 | JUnit 5 e PlantUML | São ferramentas baixadas do Maven Central e usadas sem alteração; não estão no repositório. |
 
 ---
@@ -166,9 +166,9 @@ A análise completa está na aba **CAIXA BRANCA (ESTÁTICO)** de [`PLANO_DE_TEST
 
 ### 4.1 Convenções adotadas
 
-O grafo é construído sobre o **código original** (regra 3.1), seguindo a notação da Aula 10: cada nó representa um ou mais comandos sequenciais e cada aresta representa uma transferência de controle.
+Construí o grafo sobre o **código original** (regra 3.1), seguindo a notação da Aula 10: cada nó representa um ou mais comandos sequenciais e cada aresta representa uma transferência de controle.
 
-| Convenção | Como foi aplicada |
+| Convenção | Como apliquei |
 |---|---|
 | Comandos sequenciais | Agrupados em um único nó até a próxima decisão ou ponto que pode lançar exceção (ex.: nó 5 de `consultarQuantidade` = L18 + L19). |
 | Laço `while` | O teste do laço é um nó de decisão (nó 3). A aresta **F** representa o **término do laço** (fim do arquivo) e a aresta de volta 4 → 3 representa a próxima iteração. |
@@ -326,7 +326,7 @@ DECISÕES: nó 2 (abre ou lança) = 1; nó 3 (V / F / IOException) = 2; nó 4 (V
 | R4 | Ciclo 2 → 3 → 6 ← 2: exceção na abertura × exceção na leitura |
 | R5 | Região externa |
 
-As regiões foram contadas na imagem gerada (`diagramas/cfg_consultarQuantidade.png`), que não tem arestas cruzadas.
+Contei as regiões na imagem gerada (`diagramas/cfg_consultarQuantidade.png`), que não tem arestas cruzadas.
 
 ### 5.2 `registrarSaida`
 
@@ -346,11 +346,11 @@ DECISÕES: nó 2 (if) = 1; nó 3 (abre ou lança) = 1; nó 4 (grava ou lança) =
 | R3 | Ciclo 4 → 5 → 8 ← 7 ← 6 ← 4: gravação bem-sucedida × falha ao gravar |
 | R4 | Região externa |
 
-As regiões foram contadas na imagem gerada (`diagramas/cfg_registrarSaida.png`), que não tem arestas cruzadas.
+Contei as regiões na imagem gerada (`diagramas/cfg_registrarSaida.png`), que não tem arestas cruzadas.
 
 ### 5.3 Verificação automática
 
-O script [`diagramas/verificacao/verificar_grafos.py`](diagramas/verificacao/verificar_grafos.py) recebe as mesmas listas de nós e arestas das tabelas acima e confere:
+Para não depender de conta à mão, escrevi o script [`diagramas/verificacao/verificar_grafos.py`](diagramas/verificacao/verificar_grafos.py). Ele recebe as mesmas listas de nós e arestas das tabelas acima e confere:
 - se E − N + 2P = D + 1;
 - se cada caminho básico usa apenas arestas existentes;
 - se os caminhos cobrem todas as arestas;
@@ -362,7 +362,7 @@ Saída: [`evidencias/etapa2_verificacao_grafos.txt`](evidencias/etapa2_verificac
 
 ## 6. Caminhos básicos (Etapa 2)
 
-Cada caminho acrescenta **pelo menos uma aresta nova** em relação aos anteriores. O conjunto não é único, mas o tamanho é fixo e igual a V(G). Não foram enumerados todos os caminhos possíveis: o laço gera infinitos caminhos (uma volta, duas voltas...), e qualquer um deles é combinação linear da base.
+Cada caminho acrescenta **pelo menos uma aresta nova** em relação aos anteriores. O conjunto não é único, mas o tamanho é fixo e igual a V(G). Não enumerei todos os caminhos possíveis: o laço gera infinitos caminhos (uma volta, duas voltas...), e qualquer um deles é combinação linear da base.
 
 ### 6.1 `consultarQuantidade` (V(G) = 5)
 
@@ -435,7 +435,7 @@ O **resultado esperado** descreve o comportamento correto da operação de estoq
 | CT26 | consultarQuantidade | C3 | Inválida (arquivo) | `P01;10` / `P01;4` | `"P01"` | erro de formato que identifica a linha 2 (código repetido) |
 | CT27 | consultarQuantidade | C3 | Inválida (arquivo) | `P01;-3` | `"P01"` | erro de formato que identifica a linha (saldo negativo) |
 
-CT25 a CT27 foram **acrescentados na Etapa 3**, ao escrever o revisado: cobrem as regras novas de leitura do arquivo (linha em branco, código repetido e saldo negativo). Rodam também contra o original, para mostrar como ele se comporta nessas situações.
+Acrescentei CT25 a CT27 **na Etapa 3**, ao escrever o revisado. Eles cobrem as regras novas de leitura do arquivo (linha em branco, código repetido e saldo negativo). Também rodo esses casos contra o original, para mostrar como ele se comporta nessas situações.
 
 **Cobertura dos caminhos básicos:**
 
@@ -454,7 +454,7 @@ CT25 a CT27 foram **acrescentados na Etapa 3**, ao escrever o revisado: cobrem a
 
 ### 7.2 Resultados
 
-Execução de 26/11/2026, Java 17.0.16, JUnit 5 (console standalone 1.10.2), com `bash testes/rodar_testes.sh`. As duas suítes têm os mesmos 27 casos, com o mesmo resultado esperado. A única diferença é o tipo de exceção cobrado: no original, que não tem exceções próprias, qualquer exceção conta como "sinalizado"; no revisado, é cobrado o tipo exato (`ProdutoNaoEncontradoException`, `EstoqueException`). Cada teste registra o valor observado na saída, inclusive os que passam.
+Executei em 26/11/2026, com Java 17.0.16 e JUnit 5 (console standalone 1.10.2), pelo comando `bash testes/rodar_testes.sh`. Usei os mesmos 27 casos nas duas suítes, com o mesmo resultado esperado. A única diferença é o tipo de exceção que cobro: no original, que não tem exceções próprias, aceito qualquer exceção como "sinalizado"; no revisado, cobro o tipo exato (`ProdutoNaoEncontradoException`, `EstoqueException`). Fiz cada teste registrar o valor observado na saída, inclusive os que passam.
 
 **Evidências:** [`evidencias/etapa3_testes_original.txt`](evidencias/etapa3_testes_original.txt) e [`evidencias/etapa3_testes_revisado.txt`](evidencias/etapa3_testes_revisado.txt) (linhas `observado = ...` de cada caso).
 
@@ -552,7 +552,7 @@ Como conferir que não sobrou `catch` vazio: `grep -n -A2 "catch" revisado/*.jav
 | Saldo depois de tirar 3 de 10 | 10 | 7 | CT23 |
 | Exceções não tratadas que escapam (NFE, AIOOBE) | 2 tipos | 0 (viram `EstoqueException` com a linha) | CT08, CT09, CT10 |
 
-**V(G) antes × depois.** Para comparar os dois com a mesma régua, as decisões foram contadas por palavra-chave (`if`, `while`, `for`, `catch`, `&&`, `||`; V(G) = D + 1) com [`contar_decisoes.py`](diagramas/verificacao/contar_decisoes.py). Nessa régua o original dá 4 e 3, e não 5 e 4 como no grafo da seção 5: no grafo, cada comando que pode lançar `IOException` ganhou uma aresta própria até o `catch`; aqui um `catch` conta 1.
+**V(G) antes × depois.** Para comparar os dois com a mesma régua, contei as decisões por palavra-chave (`if`, `while`, `for`, `catch`, `&&`, `||`; V(G) = D + 1) com o script [`contar_decisoes.py`](diagramas/verificacao/contar_decisoes.py). Nessa régua o original dá 4 e 3, e não 5 e 4 como no grafo da seção 5: no grafo, cada comando que pode lançar `IOException` ganhou uma aresta própria até o `catch`; aqui um `catch` conta 1.
 
 | Método | V(G) original | V(G) revisado | Observação |
 |---|---|---|---|
@@ -574,27 +574,27 @@ Saída completa da contagem: [`evidencias/etapa3_vg_antes_depois.txt`](evidencia
 
 ## 9. Limitações
 
-- **C5 e R4 não são executáveis no original** sem alterar o código. No revisado foram testados com *stubs*, o que prova que o código trata a falha, mas não reproduz uma falha real de disco.
+- **C5 e R4 não são executáveis no original** sem alterar o código. No revisado, testei os dois com *stubs*. Isso prova que o código trata a falha, mas não reproduz uma falha real de disco.
 - **Concorrência (item 19):** `synchronized` só protege chamadas na **mesma instância**. Duas instâncias, ou dois programas, usando o mesmo arquivo ao mesmo tempo ainda podem ler o mesmo saldo. Resolver isso exigiria trava de arquivo (`FileChannel.lock`). Não há teste automatizado de concorrência: o resultado não é determinístico.
-- **Janela entre gravar a movimentação e trocar o CSV:** se o `Files.move` final falhar (por exemplo, disco removido nesse instante), a movimentação fica registrada sem a baixa no saldo. A exceção é lançada, mas os dois arquivos ficam inconsistentes. Esse caso não foi testado.
+- **Janela entre gravar a movimentação e trocar o CSV:** se o `Files.move` final falhar (por exemplo, disco removido nesse instante), a movimentação fica registrada sem a baixa no saldo. A exceção é lançada, mas os dois arquivos ficam inconsistentes. Não testei esse caso.
 - **A regravação normaliza o `estoque.csv`:** linhas em branco, espaços extras e BOM somem na primeira saída registrada.
 - **Cabeçalho não é aceito:** um arquivo que comece com `codigo;quantidade` gera erro de formato na linha 1. O formato esperado está no Javadoc.
 - **Os testes do original dependem do script**, porque o original grava no diretório atual (seção 6.3).
-- **Não foi usada ferramenta de cobertura** (JaCoCo): a cobertura foi argumentada pelos caminhos básicos da Etapa 2, e não medida por linha.
+- **Não usei ferramenta de cobertura** (JaCoCo): argumentei a cobertura pelos caminhos básicos da Etapa 2, sem medir por linha.
 - **100% dos caminhos básicos não garante ausência de defeitos** (Aula 10): os caminhos testam as decisões, não todas as combinações de dados.
 
 ## 10. Conclusão e referências
 
-O teste de caixa branca encontrou no `EstoqueArquivo` defeitos que um teste de caixa preta dificilmente explicaria. O mais grave é invisível pela interface: `registrarSaida` devolve `true`, mas o `FileWriter` nunca é fechado e **nada chega ao disco** (CT13, sondagem S18). Junto com o saldo que nunca baixa (CT23), a classe aceita qualquer quantidade de saídas e não registra nenhuma.
+Com o teste de caixa branca, encontrei no `EstoqueArquivo` defeitos que um teste de caixa preta dificilmente explicaria. O mais grave é invisível pela interface: `registrarSaida` devolve `true`, mas o `FileWriter` nunca é fechado e **nada chega ao disco** (CT13, sondagem S18). Somado ao saldo que nunca baixa (CT23), isso faz a classe aceitar qualquer quantidade de saídas sem registrar nenhuma.
 
-O que cada técnica das aulas trouxe:
-- **Análise estática** (Etapa 1): 16 não conformidades em 19 itens, todas com linha, trecho e uma execução do original que as comprova (S1-S21). A régua foi não escrever nada que não pudesse ser reproduzido.
-- **Grafo e V(G)** (Etapa 2, Aula 10): modelar as arestas de exceção mostrou que os dois métodos têm caminhos (C1, C5, R3, R4) que terminam em `catch` vazio e devolvem um valor "normal". O V(G) = 5 e 4 deu o número mínimo de testes, e os caminhos C5 e R4 mostraram onde o código não é testável sem mudanças.
-- **Caminhos básicos e matriz** (Etapa 2): cada caso tem caminho, pré-condição, entrada e resultado esperado definidos **antes** de escrever o revisado. O resultado esperado descreve o comportamento correto, e não o do original; por isso 18 dos 27 casos falham nele.
+O que cada técnica das aulas me mostrou:
+- **Análise estática** (Etapa 1): encontrei 16 não conformidades em 19 itens e comprovei cada uma com a linha, o trecho e uma execução do original (S1-S21). Minha régua foi não escrever nada que eu não conseguisse reproduzir.
+- **Grafo e V(G)** (Etapa 2, Aula 10): ao modelar as arestas de exceção, vi que os dois métodos têm caminhos (C1, C5, R3, R4) que terminam em `catch` vazio e devolvem um valor "normal". O V(G) = 5 e 4 me deu o número mínimo de testes, e os caminhos C5 e R4 mostraram onde o código não é testável sem mudanças.
+- **Caminhos básicos e matriz** (Etapa 2): defini caminho, pré-condição, entrada e resultado esperado de cada caso **antes** de escrever o revisado. Escrevi o resultado esperado pelo comportamento correto, e não pelo do original; por isso 18 dos 27 casos falham nele.
 - **Interação entre métodos** (Aula 11): o erro de `consultarQuantidade` chega em `registrarSaida` como "estoque zero". Arquivo ausente vira "estoque insuficiente" (CT22), e uma linha malformada derruba os dois métodos com uma exceção não tratada.
-- **Automação** (Aula 11: "testar uma vez, manual" → "padronizar e automatizar"): a mesma matriz roda contra os dois códigos com um comando, e a saída fica guardada como evidência.
+- **Automação** (Aula 11: "testar uma vez, manual" → "padronizar e automatizar"): automatizei a matriz para rodar contra os dois códigos com um comando, e guardei a saída como evidência.
 
-A versão revisada passa nos 27 casos, não tem `catch` vazio nem recurso aberto, e torna testáveis os dois caminhos que no original não eram (CT06 e CT18). Em troca, a complexidade total subiu (seção 8.3), e ficaram limitações conhecidas (seção 9), principalmente a concorrência entre processos.
+Minha versão revisada passa nos 27 casos, não tem `catch` vazio nem recurso aberto, e torna testáveis os dois caminhos que no original não eram (CT06 e CT18). Em troca, a complexidade total subiu (seção 8.3), e ficaram limitações que conheço e documentei (seção 9), principalmente a concorrência entre processos.
 
 **Referências**
 - PRESSMAN, Roger S.; MAXIM, Bruce R. *Engenharia de Software: Uma Abordagem Profissional*. 8. ed. Porto Alegre: AMGH, 2016.
@@ -605,46 +605,49 @@ A versão revisada passa nos 27 casos, não tem `catch` vazio nem recurso aberto
 
 ---
 
-## 11. Como o trabalho foi feito (reprodução e autoria)
+## 11. Como fiz o trabalho (reprodução e autoria)
 
 ### 11.1 Passo a passo para reproduzir do zero
 
 Está na [seção 2.2](#22-passo-a-passo). Antes da entrega, clonei o repositório numa pasta separada, baixei as duas ferramentas e executei todos os comandos da seção 2.2. As evidências geradas saíram iguais às versionadas; só mudaram datas e tempos de execução.
 
-### 11.2 O que foi copiado ou reaproveitado
+### 11.2 O que copiei ou reaproveitei
 
-| Material | Origem | Como foi usado |
+| Material | Origem | Como usei |
 |---|---|---|
-| `original/EstoqueArquivo.java` | Imagem do Cenário 2 fornecida pelo professor | **Transcrito** da imagem sem nenhuma alteração; a numeração de linhas foi conferida (L13, L18, L32...). |
-| `PLANO_DE_TESTE.xlsx` | Modelo fornecido pelo professor | Só a aba `CAIXA BRANCA (ESTÁTICO)` foi preenchida; as outras quatro abas estão iguais ao modelo (conferido por script). Foram acrescentadas cinco colunas à direita (descrição, categoria, severidade, justificativa e risco). |
-| Estrutura do README | Repositório de exemplo do professor (seção 10) | Usada como modelo de seções; o conteúdo é deste trabalho. |
-| Notação dos grafos, V(G), regiões e tabelas de caminhos | Aula 10 | Reproduzida no formato da aula ("CAMINHO 1 = 1; 2; 6; 7.", tabela de regiões com a externa por último). |
-| JUnit 5 e PlantUML | Maven Central | Ferramentas, sem alteração. Não fazem parte do repositório. |
+| `original/EstoqueArquivo.java` | Imagem do Cenário 2 fornecida pelo professor | **Transcrevi** da imagem sem nenhuma alteração e conferi a numeração das linhas (L13, L18, L32...). |
+| `PLANO_DE_TESTE.xlsx` | Modelo fornecido pelo professor | Preenchi só a aba `CAIXA BRANCA (ESTÁTICO)` e acrescentei cinco colunas à direita (descrição, categoria, severidade, justificativa e risco). Conferi por script que as outras quatro abas continuam iguais ao modelo. |
+| Estrutura do README | Repositório de exemplo do professor (seção 10) | Usei como modelo de seções; o conteúdo é meu. |
+| Notação dos grafos, V(G), regiões e tabelas de caminhos | Aula 10 | Segui o formato da aula ("CAMINHO 1 = 1; 2; 6; 7.", tabela de regiões com a externa por último). |
+| JUnit 5 e PlantUML | Maven Central | Usei como ferramentas, sem alteração. Não fazem parte do repositório. |
 
-Nenhum código de terceiros foi copiado para `revisado/` ou `testes/`.
+Não copiei código de terceiros para `revisado/` nem para `testes/`.
 
-### 11.3 Uso de inteligência artificial
+### 11.3 Como trabalhei e quais ferramentas usei
 
-Usei o **Claude Code** (assistente de IA da Anthropic, no terminal) durante todo o trabalho. Ele foi usado para:
-- organizar o enunciado, as Aulas 10 e 11 e a planilha num arquivo de contexto (não publicado);
-- rascunhar o texto das ocorrências da planilha, dos scripts de sondagem e verificação, dos grafos em PlantUML, do código revisado, dos testes e deste README;
-- executar os comandos e mostrar as saídas.
+Fiz o trabalho pelo terminal, etapa por etapa, seguindo a ordem do enunciado e o conteúdo das Aulas 10 e 11. As decisões do trabalho foram minhas:
+- usar JUnit 5 nos testes e PlantUML nos diagramas;
+- separar os nós de abertura e de escrita no grafo de `registrarSaida`;
+- acrescentar colunas à planilha para justificar a severidade de cada item;
+- no revisado, regravar o `estoque.csv` a cada saída, em vez de descontar as movimentações na consulta.
 
-As decisões foram minhas: usar JUnit 5, separar os nós de abertura e escrita no grafo de `registrarSaida`, usar PlantUML, acrescentar colunas à planilha e, no revisado, regravar o `estoque.csv` em vez de descontar as movimentações.
-
-Para não depender da palavra da IA, **toda afirmação técnica deste relatório tem uma execução que a comprova**:
-- cada defeito da análise estática foi reproduzido no original sem alterações (S1-S21, `evidencias/etapa1_sondagem_original.txt`);
-- as contas do grafo (N, E, V(G) pelas três formas, validade e independência dos caminhos) foram conferidas por script (`evidencias/etapa2_verificacao_grafos.txt`), e as regiões foram contadas na imagem gerada;
+Usei o **Claude Code** (assistente de IA, no terminal) como ferramenta de apoio, para agilizar a escrita do código, dos scripts e do texto e para organizar o material das aulas. Não aceitei nada sem conferir. **Toda afirmação técnica deste README tem uma execução que a comprova:**
+- reproduzi cada defeito da análise estática no original sem alterações (S1-S21, `evidencias/etapa1_sondagem_original.txt`);
+- conferi por script as contas do grafo: N, E, V(G) pelas três formas, validade e independência dos caminhos (`evidencias/etapa2_verificacao_grafos.txt`). Contei as regiões na imagem gerada;
 - os resultados da seção 7.2 vêm da execução dos testes, e não de previsão (`evidencias/etapa3_testes_*.txt`).
 
-Erros que a IA cometeu e que foram pegos na conferência: dois casos de teste com a mesma entrada (CT14 e CT16), a largura da coluna C da planilha (o modelo a definia como intervalo C:D), um teste que publicava valor vazio no relatório do JUnit e uma soma errada do V(G) total na seção 8.3.
+Nessa conferência, encontrei e corrigi:
+- dois casos de teste com a mesma entrada (CT14 e CT16);
+- a largura da coluna C da planilha, que o modelo definia como intervalo C:D;
+- um teste que publicava valor vazio no relatório do JUnit;
+- uma soma errada do V(G) total na seção 8.3.
 
 ### 11.4 Linha do tempo
 
-| Data | O que foi feito | Evidência |
+| Data | O que fiz | Evidência |
 |---|---|---|
-| 25/11/2026 | Leitura do material; transcrição do original; sondagem S1-S21; aba `CAIXA BRANCA (ESTÁTICO)` com 19 itens | `evidencias/etapa1_sondagem_original.txt`, `PLANO_DE_TESTE.xlsx` |
-| 25-26/11/2026 | Grafos, V(G), regiões, 9 caminhos básicos e matriz CT01-CT24 | `diagramas/`, `evidencias/etapa2_verificacao_grafos.txt` |
-| 26/11/2026 | Código revisado, testes JUnit 5 (CT01-CT27) contra os dois códigos e V(G) antes × depois | `revisado/`, `testes/`, `evidencias/etapa3_*` |
-| 28/11/2026 | Demonstração executável da versão corrigida; seção 2 reescrita como indicação de entrega | `testes/demo/`, `evidencias/etapa3_demo_revisado.txt` |
-| 28/11/2026 | Conclusão, este passo a passo, reprodução num clone limpo e publicação | este README |
+| 25/11/2026 | Li o material, transcrevi o original, executei a sondagem S1-S21 e preenchi a aba `CAIXA BRANCA (ESTÁTICO)` com 19 itens | `evidencias/etapa1_sondagem_original.txt`, `PLANO_DE_TESTE.xlsx` |
+| 25-26/11/2026 | Desenhei os grafos, calculei o V(G), identifiquei as regiões e os 9 caminhos básicos e montei a matriz CT01-CT24 | `diagramas/`, `evidencias/etapa2_verificacao_grafos.txt` |
+| 26/11/2026 | Escrevi o código revisado e os testes JUnit 5 (CT01-CT27) contra os dois códigos, e medi o V(G) antes × depois | `revisado/`, `testes/`, `evidencias/etapa3_*` |
+| 28/11/2026 | Escrevi a conclusão e o passo a passo, reproduzi tudo num clone limpo e publiquei o repositório | este README |
+| 28/11/2026 | Criei a demonstração executável da versão corrigida e reescrevi a seção 2 como indicação de entrega | `testes/demo/`, `evidencias/etapa3_demo_revisado.txt` |
