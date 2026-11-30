@@ -133,7 +133,7 @@ Fora as datas e os tempos de execução, as saídas devem ser iguais às version
 | `original/EstoqueArquivo.java` | **Sim**, do professor: é o código-base do Cenário 2, transcrito da imagem do enunciado **sem nenhuma alteração**. |
 | `PLANO_DE_TESTE.xlsx` | **Modelo do professor.** Preenchi só a aba `CAIXA BRANCA (ESTÁTICO)`; as outras abas estão como vieram. |
 | Estrutura do README | Segui o README de exemplo do professor como modelo de seções; o conteúdo é meu. |
-| `revisado/`, `testes/`, scripts e diagramas | **Não copiei de nenhuma fonte.** Fiz neste trabalho e conferi cada parte executando. As ferramentas que usei estão na seção 11.3. |
+| `revisado/`, `testes/`, scripts e diagramas | **Não copiei de nenhuma fonte.** Fiz neste trabalho e conferi cada parte executando. O relato completo de como fiz está na seção 11, e as ferramentas que usei, na seção 11.8. |
 | JUnit 5 e PlantUML | São ferramentas baixadas do Maven Central e usadas sem alteração; não estão no repositório. |
 
 ---
@@ -607,11 +607,110 @@ Minha versão revisada passa nos 27 casos, não tem `catch` vazio nem recurso ab
 
 ## 11. Como fiz o trabalho (reprodução e autoria)
 
-### 11.1 Passo a passo para reproduzir do zero
+Nesta seção conto, em ordem, como fiz cada etapa: o que fiz, por que decidi daquele jeito, que problemas apareceram e como resolvi. Os comandos para reproduzir tudo estão na [seção 2.2](#22-passo-a-passo).
 
-Está na [seção 2.2](#22-passo-a-passo). Antes da entrega, clonei o repositório numa pasta separada, baixei as duas ferramentas e executei todos os comandos da seção 2.2. As evidências geradas saíram iguais às versionadas; só mudaram datas e tempos de execução.
+### 11.1 Preparação
 
-### 11.2 O que copiei ou reaproveitei
+1. **Li o enunciado inteiro** e separei as regras que valem para todas as etapas:
+   - grafos, V(G) e caminhos sempre sobre o código **original**;
+   - dizer quais arestas de exceção modelei;
+   - E e N precisam bater com o desenho;
+   - cada teste com entrada, pré-condição, resultado esperado, resultado observado, situação e evidência;
+   - nada de segredo ou dado pessoal no repositório público.
+2. **Estudei as Aulas 10 e 11.**
+   - Da Aula 10 usei a notação do grafo, as três formas de calcular V(G), o formato "CAMINHO 1 = 1; 2; 5." e o teste de ciclos (zero, uma e várias iterações).
+   - Da Aula 11 usei a ideia de fluxo básico e fluxos alternativos, o diagrama de sequência e o passo de "testar uma vez, manual" para "padronizar e automatizar".
+3. **Abri a planilha modelo** e vi que ela tem só 5 colunas, com um exemplo de outro sistema (`CalculadoraDeJuros`). O enunciado pede mais do que isso: localização, categoria, severidade com justificativa e risco.
+4. **Montei a estrutura de pastas** pedida no enunciado: `original/`, `revisado/`, `testes/`, `diagramas/` e `evidencias/`.
+5. **Conferi o ambiente:** JDK 17.0.16 no terminal do macOS. Não precisei de Maven, Gradle nem IDE.
+6. **Mantive um diário** com a data, o comando executado e o que conferi em cada passo. A linha do tempo da seção 11.9 vem dele.
+
+### 11.2 Etapa 1: análise estática
+
+1. **Transcrição.** Copiei o código da imagem para `original/EstoqueArquivo.java` sem corrigir nada, nem o que estava claramente errado. Depois conferi a numeração linha a linha, porque toda a análise cita linhas: L13 (`FileReader`), L18 (`parseInt`), L32 (`FileWriter`) e assim por diante.
+2. **Leitura com o checklist.** Li cada método com as perguntas da planilha na mão e anotei as suspeitas: `FileWriter` sem `close`, `catch` vazio, `colunas[1]` acessado sem checar o tamanho, `quantidade` sem validação.
+3. **Comprovei cada suspeita executando.** Em vez de escrever "pode causar problema", escrevi um programa ([`testes/sondagem/SondagemOriginal.java`](testes/sondagem/SondagemOriginal.java)) que chama o original em 21 situações (S1 a S21), cada uma com um `estoque.csv` montado para o caso. O script roda tudo numa pasta temporária vazia, porque o original lê e grava no diretório atual e eu não queria que ele mexesse no repositório.
+4. **O que a execução me mostrou** e que só lendo eu não teria certeza:
+   - **S18:** oito chamadas devolveram `true` e o `movimentacoes.txt` ficou com **0 bytes**, mesmo depois de a JVM terminar. O buffer do `FileWriter` não é descarregado sozinho.
+   - **S3:** um CSV salvo pelo Excel como "CSV UTF-8" começa com um caractere invisível (BOM) que gruda no primeiro código. O produto P01, cadastrado com 10, aparece com 0.
+   - **S11:** `registrarSaida(null, 0)` devolve `true`, e o `getUltimaMovimentacao()` passa a devolver `null`.
+   - **S20:** criando uma **pasta** chamada `movimentacoes.txt`, consegui forçar a falha do `FileWriter`. Mais tarde esse virou o jeito de testar o caminho R3 sem alterar o original.
+5. **Preenchi a planilha** com 19 itens. Mantive as 5 colunas do modelo na mesma ordem e acrescentei 5 à direita, para caber o que o enunciado pede. Em cada item estão a pergunta, SIM ou NÃO, o método e a linha, o trecho do código, o comportamento observado (com a sondagem correspondente), a categoria, a severidade com justificativa e o risco.
+6. **Defini a escala de severidade antes de classificar**, para não decidir no "achismo":
+
+   | Severidade | Critério que usei |
+   |---|---|
+   | Crítica | Perda ou corrupção silenciosa de dado, ou resultado errado reportado como sucesso. |
+   | Alta | Regra de negócio violada, ou falha que derruba o processo com uma entrada plausível. |
+   | Média | Comportamento ambíguo, difícil de testar ou de diagnosticar, com risco em condição específica. |
+   | Baixa | Legibilidade, documentação ou estilo, sem efeito no resultado. |
+
+   O resultado foi 2 críticas, 4 altas, 5 médias, 5 baixas e 3 itens conformes.
+7. **Régua para as justificativas.** Toda justificativa tem linha, comportamento e execução. Por exemplo, em vez de "o código não fecha recursos", escrevi "L32-L33: o `FileWriter` nunca recebe `flush()` nem `close()`; após 8 retornos `true`, o arquivo tem 0 bytes (S18)".
+
+### 11.3 Etapa 2: grafos, V(G) e caminhos
+
+1. **Marquei os nós no código antes de desenhar** (seção 4.3). Agrupei comandos sequenciais até a próxima decisão ou até o próximo comando que pode lançar exceção.
+2. **Decidi quais exceções modelar.** Modelei só a `IOException`, porque é a única que tem `catch`: cada comando que a lança (L13, L15, L32 e L33) ganhou uma aresta até o `catch`. A `NumberFormatException` e a `ArrayIndexOutOfBoundsException` não têm `catch` e saem do método. Em vez de inventar uma aresta para elas, documentei o comportamento e cobri com testes (CT08 a CT10).
+3. **Separei abertura e escrita em `registrarSaida`.** O `new FileWriter` (L32) e o `write` (L33) falham em momentos diferentes e por motivos diferentes: pasta inválida num caso, disco no outro. Separando, cada falha vira um caminho próprio (R3 e R4), e o R3 eu consigo testar no original.
+4. **Desenhei em PlantUML.** Escolhi porque o diagrama é texto: fica versionado no Git junto com o código, e qualquer mudança aparece no histórico. Usei o layout interno `smetana` para não depender do Graphviz. Gerei o PNG e conferi no desenho que nenhuma aresta cruzava; só depois contei as regiões.
+5. **Calculei o V(G) de três formas**, no formato da Aula 10: E − N + 2P, número de regiões e D + 1. As três bateram: 5 para `consultarQuantidade` e 4 para `registrarSaida`. O nó 3 de `consultarQuantidade` tem três saídas (V, F e exceção), então contei 2 decisões binárias para ele.
+6. **Escolhi os caminhos básicos** de modo que cada um acrescente pelo menos uma aresta nova em relação aos anteriores, e escrevi a condição que faz cada um acontecer (seção 6).
+7. **Conferi a matemática por script.** Escrevi [`verificar_grafos.py`](diagramas/verificacao/verificar_grafos.py) para não depender de conta à mão. Ele confere o V(G), se os caminhos existem no grafo, se juntos cobrem todas as arestas e se são linearmente independentes (o posto da matriz caminho × aresta tem que ser igual ao V(G)).
+8. **Montei a matriz de testes** com o resultado esperado pelo comportamento **correto**, e não pelo que o original faz hoje. Revisando a matriz, percebi que CT14 e CT16 tinham a mesma entrada e troquei o CT14 para outro produto (P02).
+9. **Identifiquei os caminhos difíceis.** C5 e R4 não acontecem no original sem mudar o código, porque não há onde colocar um leitor ou escritor que falhe. Registrei isso (seção 6.3) e planejei *stubs* para o revisado.
+10. **Fiz o diagrama de sequência** (Aula 11) para mostrar como um erro dentro de `consultarQuantidade` chega a `registrarSaida` disfarçado de "estoque zero".
+
+### 11.4 Etapa 3: testes, correção e comparação
+
+1. **Testei o original primeiro, sem alterar nenhuma linha dele.**
+   - O problema: o original usa caminhos fixos no diretório atual, e o Java não deixa trocar esse diretório depois que a JVM inicia.
+   - A solução: o script inicia a JVM dentro de uma pasta temporária, e cada teste apaga os arquivos antes de começar.
+   - Coloquei também uma trava: fora do script, a suíte se recusa a rodar, para não apagar arquivos reais.
+2. **Escrevi o revisado a partir dos testes que falhavam no original** (decisões na seção 8.1):
+   - exceções no lugar de `0` e `false`;
+   - `try-with-resources` nos dois arquivos;
+   - validação de código e quantidade;
+   - UTF-8 explícito;
+   - regravação do `estoque.csv` por arquivo temporário e troca atômica;
+   - métodos `protected` para abrir os arquivos, que permitem os *stubs*;
+   - `synchronized` nos métodos públicos.
+3. **Resolvi o conflito de nomes.** O original e o revisado têm a mesma classe `EstoqueArquivo`, sem pacote. O script compila cada um separado, junto com a sua suíte, numa pasta própria.
+4. **Rodei a mesma matriz nos dois códigos.** Os 27 casos são iguais; muda só o tipo de exceção cobrado. Fiz cada teste publicar o valor observado, para a evidência mostrar o que aconteceu mesmo quando o teste passa.
+5. **Primeira execução: 26 de 27 no revisado.**
+   - O CT21 falhou, mas o erro era do teste e não do código: o JUnit não aceita publicar texto vazio no relatório, e o valor observado era `""`. Corrigi publicando o valor entre aspas.
+   - Na mesma rodada melhorei a mensagem de erro de leitura, que repetia o caminho do arquivo sem dizer o tipo da falha.
+6. **Segunda execução: 27 de 27 no revisado e 7 de 27 no original.** Conferi uma a uma: cada falha do original bate com uma sondagem da Etapa 1.
+7. **Acrescentei CT25 a CT27** para as regras novas de leitura do arquivo: linha em branco, código repetido e saldo negativo.
+8. **Comparei o V(G) com a mesma régua nos dois códigos** usando o script [`contar_decisoes.py`](diagramas/verificacao/contar_decisoes.py). Na seção 8.3 expliquei por que essa contagem dá 4 e 3 no original, contra 5 e 4 no grafo, e por que a soma do revisado subiu.
+9. **Criei uma demonstração** ([`testes/demo/`](testes/demo/)) para executar a versão corrigida num exemplo, sem JUnit.
+
+### 11.5 Etapa 4: README, privacidade e publicação
+
+1. Escrevi o README com as 10 seções do enunciado e acrescentei esta seção.
+2. Conferi por script que todo link do README aponta para um arquivo que existe.
+3. **Privacidade.**
+   - Deixei fora do Git as ferramentas baixadas e as minhas anotações.
+   - Usei o e-mail anônimo do GitHub nos commits.
+   - Conferi que nenhum arquivo publicado tem e-mail ou caminho da minha máquina; nas evidências, as pastas temporárias aparecem como `<tmp>`.
+4. **Reproduzi tudo num clone limpo antes de publicar:** clonei o repositório numa pasta separada, baixei as ferramentas e rodei todos os comandos da seção 2.2. As evidências saíram iguais às versionadas; só mudaram datas e tempos de execução.
+5. Publiquei o repositório no GitHub.
+
+### 11.6 Problemas que encontrei e como resolvi
+
+| Problema | Como resolvi |
+|---|---|
+| O original grava no diretório atual, e o Java não troca de diretório durante a execução. | Os scripts rodam a JVM dentro de uma pasta temporária; a suíte do original só roda pelo script. |
+| C5 e R4 não podem ser provocados no original sem alterar o código. | No original ficaram registrados como não executáveis (CT06 e CT18 ignorados, com o motivo). No revisado, criei pontos de injeção e testei com *stubs*. |
+| Original e revisado têm a mesma classe `EstoqueArquivo`. | Compilo e testo cada um isoladamente, numa pasta própria. |
+| O `FileWriter` sem `close` poderia ter gravado ao fim do programa. | Conferi depois de a JVM terminar: o arquivo continua com 0 bytes (S18). |
+| A coluna C da planilha modelo estava definida como intervalo C:D, o que bagunçava as larguras. | Corrigi a definição da coluna e conferi visualmente a aba. |
+| CT14 e CT16 tinham a mesma entrada. | Troquei o CT14 para o produto P02. |
+| O V(G) da contagem por palavra-chave (4 e 3) não bate com o do grafo (5 e 4). | Expliquei a diferença de régua: no grafo, cada comando que lança exceção tem aresta própria; na contagem, um `catch` vale 1. |
+| O CT21 falhou no revisado por causa do relatório do JUnit, não do código. | Publiquei o valor entre aspas e rodei de novo. |
+| Somei errado o V(G) total na primeira versão da seção 8.3. | Refiz a soma com base na saída do script (38). |
+
+### 11.7 O que copiei ou reaproveitei
 
 | Material | Origem | Como usei |
 |---|---|---|
@@ -623,26 +722,24 @@ Está na [seção 2.2](#22-passo-a-passo). Antes da entrega, clonei o repositór
 
 Não copiei código de terceiros para `revisado/` nem para `testes/`.
 
-### 11.3 Como trabalhei e quais ferramentas usei
+### 11.8 Ferramentas que usei
 
-Fiz o trabalho pelo terminal, etapa por etapa, seguindo a ordem do enunciado e o conteúdo das Aulas 10 e 11. As decisões do trabalho foram minhas:
-- usar JUnit 5 nos testes e PlantUML nos diagramas;
-- separar os nós de abertura e de escrita no grafo de `registrarSaida`;
-- acrescentar colunas à planilha para justificar a severidade de cada item;
-- no revisado, regravar o `estoque.csv` a cada saída, em vez de descontar as movimentações na consulta.
+| Ferramenta | Para quê |
+|---|---|
+| JDK 17.0.16 (`javac` e `java`) | Compilar e executar o original, o revisado, a sondagem e a demonstração. |
+| JUnit 5 (console standalone 1.10.2) | Executar a matriz de testes pelo terminal, sem IDE nem Maven. |
+| PlantUML 1.2024.7 | Desenhar os grafos e o diagrama de sequência a partir de texto. |
+| Python 3 (só biblioteca padrão) | Scripts de conferência do grafo e de contagem de decisões. |
+| Bash, Git e GitHub CLI | Scripts de execução, versionamento e publicação. |
+| Claude Code (assistente de IA, no terminal) | Ferramenta de apoio para agilizar a escrita do código, dos scripts e do texto e para organizar o material das aulas. Não aceitei nada sem conferir: toda afirmação técnica deste README tem uma execução que a comprova (sondagem S1-S21, verificação dos grafos e testes). |
 
-Usei o **Claude Code** (assistente de IA, no terminal) como ferramenta de apoio, para agilizar a escrita do código, dos scripts e do texto e para organizar o material das aulas. Não aceitei nada sem conferir. **Toda afirmação técnica deste README tem uma execução que a comprova:**
-- reproduzi cada defeito da análise estática no original sem alterações (S1-S21, `evidencias/etapa1_sondagem_original.txt`);
-- conferi por script as contas do grafo: N, E, V(G) pelas três formas, validade e independência dos caminhos (`evidencias/etapa2_verificacao_grafos.txt`). Contei as regiões na imagem gerada;
-- os resultados da seção 7.2 vêm da execução dos testes, e não de previsão (`evidencias/etapa3_testes_*.txt`).
+As decisões do trabalho foram minhas:
+- usar JUnit 5 e PlantUML;
+- separar os nós de abertura e escrita em `registrarSaida`;
+- acrescentar colunas à planilha;
+- no revisado, regravar o `estoque.csv` em vez de descontar as movimentações.
 
-Nessa conferência, encontrei e corrigi:
-- dois casos de teste com a mesma entrada (CT14 e CT16);
-- a largura da coluna C da planilha, que o modelo definia como intervalo C:D;
-- um teste que publicava valor vazio no relatório do JUnit;
-- uma soma errada do V(G) total na seção 8.3.
-
-### 11.4 Linha do tempo
+### 11.9 Linha do tempo
 
 | Data | O que fiz | Evidência |
 |---|---|---|
@@ -651,3 +748,12 @@ Nessa conferência, encontrei e corrigi:
 | 26/11/2026 | Escrevi o código revisado e os testes JUnit 5 (CT01-CT27) contra os dois códigos, e medi o V(G) antes × depois | `revisado/`, `testes/`, `evidencias/etapa3_*` |
 | 28/11/2026 | Escrevi a conclusão e o passo a passo, reproduzi tudo num clone limpo e publiquei o repositório | este README |
 | 28/11/2026 | Criei a demonstração executável da versão corrigida e reescrevi a seção 2 como indicação de entrega | `testes/demo/`, `evidencias/etapa3_demo_revisado.txt` |
+| 30/11/2026 | Detalhei este relato de como fiz o trabalho | este README |
+
+### 11.10 O que aprendi
+
+- **Ler não basta; executar confirma.** Vários defeitos só ficaram claros quando rodei o original: o arquivo com 0 bytes, o BOM e o `null` aceito.
+- **O grafo mostra o que o código esconde.** Modelar as arestas de exceção deixou visível que quatro caminhos terminam num `catch` vazio e devolvem um valor que parece normal.
+- **Teste bom descreve o comportamento correto, não o atual.** Se eu tivesse escrito o esperado olhando o original, os testes passariam e os defeitos continuariam lá.
+- **Código testável precisa de ponto de injeção.** Sem poder trocar o leitor e o escritor, dois caminhos do original simplesmente não podem ser testados.
+- **Complexidade maior nem sempre é pior.** O V(G) do revisado subiu porque agora ele valida e trata erros que o original ignorava, e cada decisão nova tem um teste.
